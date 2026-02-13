@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для моей любимой ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    text-align: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url("background.jpg");
+    background-repeat: repeat;
+    background-size: 300px;
+}
+
+.container {
+    background: rgba(255,255,255,0.92);
+    padding: 40px;
+    border-radius: 30px;
+    max-width: 800px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+    color: #c2185b;
+    font-size: 28px;
+    line-height: 1.5;
+}
+
+.buttons {
+    margin-top: 40px;
+}
+
+button {
+    background: #c2185b;
+    color: white;
+    border: none;
+    padding: 15px 35px;
+    margin: 10px;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ad1457;
+    transform: scale(1.1);
+}
+
+/* Музыка скрыта */
+audio {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>
+        Любимая, согласна ли ты ещё один год провести<br>
+        в роли счастливых валентинок подруга для подруги?
+    </h1>
+
+    <div class="buttons">
+        <button onclick="goNext()">Да!</button>
+        <button onclick="goNext()">Конечно!</button>
+    </div>
+</div>
+
+<audio id="audioPlayer" src=":./Love_like_you_28.01.2026-effiroom.ru.mp3" loop></audio>
+
+<script>
+const audio = document.getElementById("audioPlayer");
+
+window.addEventListener("load", () => {
+    audio.volume = 0.4;
+    audio.play().catch(() => {
+        document.body.addEventListener("click", () => {
+            audio.play();
+        }, { once: true });
+    });
+});
+
+function goNext() {
+    window.location.href = "yes.html";
+}
+</script>
+
+</body>
+</html>

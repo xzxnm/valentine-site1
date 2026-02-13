@@ -1,0 +1,68 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Счастливые валентинки ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url("background.jpg");
+    background-repeat: repeat;
+    background-size: 300px;
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+img {
+    max-width: 300px;
+    border-radius: 20px;
+}
+
+h1 {
+    color: #c2185b;
+    margin-bottom: 30px;
+}
+
+audio {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❤️ Happy Valentines Day ❤️</h1>
+    <img src="valentine.gif" alt="Valentine GIF">
+</div>
+
+<audio id="audioPlayer" src="./Love_like_you_28.01.2026-effiroom.ru.mp3" loop></audio>
+
+<script>
+const audio = document.getElementById("audioPlayer");
+
+window.addEventListener("load", () => {
+    audio.volume = 0.4;
+    audio.play().catch(() => {
+        document.body.addEventListener("click", () => {
+            audio.play();
+        }, { once: true });
+    });
+});
+</script>
+
+</body>
+</html>
